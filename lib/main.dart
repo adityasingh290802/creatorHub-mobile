@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import 'core/theme/app_theme.dart';
 import 'providers/auth_provider.dart';
+import 'providers/home_provider.dart';
 import 'screens/auth/splash_screen.dart';
+import 'providers/upload_provider.dart';
 
 void main() {
   runApp(const CreatorHub());
@@ -17,8 +19,14 @@ class CreatorHub extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(
-          create: (_) => AuthProvider(),
+          create: (_) => AuthProvider()
+          ),
+        ChangeNotifierProvider
+        (create: (_) => HomeProvider()
         ),
+        ChangeNotifierProvider(
+          create: (_) => UploadProvider()
+          ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

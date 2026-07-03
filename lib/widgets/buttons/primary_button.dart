@@ -22,6 +22,8 @@ class PrimaryButton extends StatelessWidget {
 
   final List<Color>? gradient;
 
+  final Color textColor;
+
   const PrimaryButton({
     super.key,
     required this.text,
@@ -32,6 +34,7 @@ class PrimaryButton extends StatelessWidget {
     this.width = double.infinity,
     this.height = 58,
     this.gradient,
+    this.textColor = Colors.white,
   });
 
   @override
@@ -103,9 +106,10 @@ class PrimaryButton extends StatelessWidget {
                             ],
                             Text(
                               text,
-                              style:
-                                  AppTextStyles.button,
+                              style: AppTextStyles.button.copyWith(
+                                      color: textColor,
                             ),
+                            )
                           ],
                         ),
                 ),
